@@ -222,17 +222,6 @@
           <textarea id="f_steps" required placeholder="۱. وارد ... شدم&#10;۲. روی ... زدم&#10;۳. ..."></textarea>
         </div>
 
-        <div class="grid2">
-          <div class="field">
-            <label>انتظار داشتی چه بشود؟ <span class="req">*</span></label>
-            <textarea id="f_expected" required placeholder="چه چیزی باید اتفاق می‌افتاد؟"></textarea>
-          </div>
-          <div class="field">
-            <label>در واقع چه شد؟ <span class="req">*</span></label>
-            <textarea id="f_actual" required placeholder="چه چیزی واقعاً دیدی؟ متن خطا را کامل بنویس"></textarea>
-          </div>
-        </div>
-
         <div class="field">
           <label>چند بار تکرار شد؟ <span class="req">*</span></label>
           <div class="radio-row">
@@ -258,22 +247,15 @@
           </div>
         </div>
 
-        <div class="grid2">
-          <div class="field">
-            <label>زمان تقریبی وقوع <span class="req">*</span></label>
-            <input type="datetime-local" id="f_occurred" class="ltr" required>
-          </div>
-          <div class="field">
-            <label>شماره موبایل <span class="req">*</span> <span class="opt">(همان اکانت تستی که وارد شدی)</span></label>
-            <input type="tel" id="f_account" class="ltr" required placeholder="09xxxxxxxxx — فقط اکانت تست/داخلی">
-          </div>
-        </div>
+        <!-- شماره موبایل و زمان وقوع دیگر از کاربر پرسیده نمی‌شوند؛ فرم کوتاه‌تر شد -->
+        <input type="hidden" id="f_account">
+        <input type="hidden" id="f_occurred">
 
-        <div class="section-title">۳. اطلاعات دستگاه <span class="opt" style="font-weight:400;">(حدس خودکار — لازم شد ویرایش کن)</span></div>
+        <div class="section-title">۳. اطلاعات دستگاه <span class="opt" style="font-weight:400;">(حدس خودکار)</span></div>
         <div class="autofill">
-          <b class="lbl">این اطلاعات حدس خودکار زده شده؛ اگر اشتباه است همین‌جا اصلاحش کن:</b>
-          <div class="grid3">
-            <div class="field" style="margin-bottom:10px;">
+          <b class="lbl">این اطلاعات به‌صورت خودکار جمع شد؛ اگر پلتفرم یا مرورگر اشتباه است اصلاحش کن:</b>
+          <div class="grid2">
+            <div class="field" style="margin-bottom:0;">
               <label>پلتفرم</label>
               <select id="f_platform">
                 <option>وب دسکتاپ</option>
@@ -282,38 +264,20 @@
                 <option>Android App</option>
               </select>
             </div>
-            <div class="field" style="margin-bottom:10px;">
+            <div class="field" style="margin-bottom:0;">
               <label>مرورگر و نسخه</label>
               <input type="text" id="f_browser" class="ltr">
             </div>
-            <div class="field" style="margin-bottom:10px;">
-              <label>سیستم‌عامل</label>
-              <input type="text" id="f_os" class="ltr">
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>Resolution</label>
-              <input type="text" id="f_resolution" class="ltr">
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>نسخه اپ / Build</label>
-              <input type="text" id="f_appversion" class="ltr">
-            </div>
-            <div class="field" style="margin-bottom:0;">
-              <label>مدل دستگاه</label>
-              <input type="text" id="f_device" class="ltr" placeholder="مثال: iPhone 13 / Galaxy S23">
-            </div>
           </div>
+          <!-- این‌ها دیگر به کاربر نشان داده نمی‌شوند تا فرم کوتاه‌تر بماند، ولی همچنان خودکار جمع و ثبت می‌شوند -->
+          <input type="hidden" id="f_os">
+          <input type="hidden" id="f_resolution">
+          <input type="hidden" id="f_appversion">
+          <input type="hidden" id="f_device">
         </div>
-        <div class="grid3">
-          <div class="field">
-            <label>اینترنت</label>
-            <select id="f_network"><option>Wi-Fi</option><option>موبایل‌دیتا</option><option>نمی‌دانم</option></select>
-          </div>
-          <div class="field">
-            <label>VPN یا فیلترشکن روشن بود؟</label>
-            <select id="f_vpn"><option>خیر</option><option>بله</option><option>نمی‌دانم</option></select>
-          </div>
-        </div>
+        <!-- اینترنت و VPN دیگر از کاربر پرسیده نمی‌شوند -->
+        <input type="hidden" id="f_network" value="نمی‌دانم">
+        <input type="hidden" id="f_vpn" value="نمی‌دانم">
 
         <div class="section-title">۴. میزان تأثیر روی تجربه‌ی تو</div>
         <div class="field">
@@ -339,11 +303,7 @@
         </div>
 
         <div class="section-title">۵. مشخصات تو</div>
-        <div class="grid3">
-          <div class="field">
-            <label>نام و نام خانوادگی <span class="req">*</span></label>
-            <input type="text" id="f_name" required>
-          </div>
+        <div class="grid2">
           <div class="field">
             <label>تیم / دپارتمان <span class="req">*</span></label>
             <input type="text" id="f_team" required placeholder="مثال: Marketing">
@@ -634,12 +594,6 @@ document.getElementById('f_os').value = dev.os;
 document.getElementById('f_resolution').value = dev.resolution;
 document.getElementById('f_appversion').value = dev.appVersion;
 
-// default datetime-local to now
-(function(){
-  const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-  document.getElementById('f_occurred').value = d.toISOString().slice(0,16);
-})();
-
 /* ============ Impact card selection ============ */
 document.querySelectorAll('.impact-opt').forEach(opt=>{
   opt.addEventListener('click', ()=>{
@@ -670,7 +624,7 @@ function renderKnownQuick(section){
   `).join('');
 }
 window.iAlsoSawThis = async function(id){
-  const name = document.getElementById('f_name').value.trim() || 'کارمند ناشناس';
+  const name = document.getElementById('f_contact').value.trim() || 'کارمند ناشناس';
   await apiAddReporter(id, name);
   showToast('ممنون! به گزارش موجود ('+id+') اضافه شد — گزارش جدیدی لازم نبود 🙌');
   document.getElementById('bugForm').reset();
@@ -726,10 +680,8 @@ document.getElementById('bugForm').addEventListener('submit', async function(e){
     title: document.getElementById('f_title').value.trim(),
     section: document.getElementById('f_section').value,
     steps: document.getElementById('f_steps').value.trim(),
-    expected: document.getElementById('f_expected').value.trim(),
-    actual: document.getElementById('f_actual').value.trim(),
     repeat: repeatEl ? repeatEl.value : '',
-    occurred: document.getElementById('f_occurred').value,
+    occurred: (function(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); })(),
     account: document.getElementById('f_account').value.trim(),
     device: document.getElementById('f_device').value.trim() || '(نامشخص)',
     network: document.getElementById('f_network').value,
@@ -739,7 +691,7 @@ document.getElementById('bugForm').addEventListener('submit', async function(e){
     browser: document.getElementById('f_browser').value,
     appVersion: document.getElementById('f_appversion').value,
     impact: impactEl ? impactEl.value : '',
-    name: document.getElementById('f_name').value.trim(),
+    name: document.getElementById('f_contact').value.trim(), // فیلد نام جدا حذف شد؛ آیدی تلگرام به‌عنوان شناسه گزارش‌دهنده استفاده می‌شود
     team: document.getElementById('f_team').value.trim(),
     contact: document.getElementById('f_contact').value.trim(),
     retest: document.getElementById('f_retest').checked,
@@ -900,10 +852,939 @@ function openModal(id){
   const r = reports.find(x=>x.id===id);
   document.getElementById('modalTitle').textContent = r.id + ' — ' + r.title;
   const rows = [
-    ['بخش', r.section],['مراحل', r.steps],['انتظار', r.expected],['واقعیت', r.actual],
-    ['تکرار', r.repeat],['زمان وقوع', r.occurred],['شماره موبایل', r.account],
+    ['بخش', r.section],['مراحل', r.steps],
+    ['تکرار', r.repeat],['زمان وقوع', r.occurred],
     ['پلتفرم', r.platform],['دستگاه/OS', r.device+' / '+r.os],['مرورگر', r.browser],
-    ['نسخه اپ', r.appVersion],['اینترنت/VPN', r.network+' / '+r.vpn],
+    ['نسخه اپ', r.appVersion],
+    ['Impact', IMPACT_LABEL[r.impact]||'—'],['گزارش‌دهنده', r.name+' — '+r.team],['آیدی تلگرام', r.contact],
+    ['تعداد گزارش‌دهنده', (r.reporters||[]).length],
+    ['ویدیو', r.videoLink ? ('<a href="'+r.videoLink+'" target="_blank">مشاهده لینک</a>') : '—'],
+    ['Severity (QA)', r.severity||'—'],['Priority (QA)', r.priority||'—'],['وضعیت', r.status],
+    ['یادداشت QA', r.qaNote||'—']
+  ];
+  document.getElementById('modalBody').innerHTML = rows.map(([k,v])=>`<tr><td>${k}</td><td>${k==='ویدیو' ? v : escapeHtml(String(v==null?'—':v))}</td></tr>`).join('')
+    + (r.screenshots && r.screenshots.length ? `<tr><td>اسکرین‌شات</td><td>${r.screenshots.map(s=>{
+        const src = typeof s === 'string' ? s : s.dataUrl;
+        return `<a href="${src}" target="_blank"><img src="${src}" style="width:70px;height:70px;object-fit:cover;border-radius:6px;margin:2px;"></a>`;
+      }).join('')}</td></tr>` : '');
+  document.getElementById('modalBg').classList.add('show');
+}
+window.openModal = openModal;
+document.getElementById('modalClose').addEventListener('click', ()=>document.getElementById('modalBg').classList.remove('show'));
+document.getElementById('modalBg').addEventListener('click', e=>{ if(e.target.id==='modalBg') e.currentTarget.classList.remove('show'); });
+
+/* digest generator */
+document.getElementById('genDigest').addEventListener('click', ()=>{
+  const today = reports.filter(r=>ageDays(r.createdAt)===0);
+  const closedToday = reports.filter(r=>r.status==='Verified' && ageDays(r.createdAt)===0);
+  const p0 = reports.filter(r=>r.priority==='P0' && !['Verified','Closed'].includes(r.status));
+  const p1 = reports.filter(r=>r.priority==='P1' && !['Verified','Closed'].includes(r.status));
+  const needInfo = reports.filter(r=>r.status==='Need Info');
+  const bySection = {};
+  reports.forEach(r=>{ bySection[r.section] = (bySection[r.section]||0)+1; });
+  const hottest = Object.entries(bySection).sort((a,b)=>b[1]-a[1])[0];
+
+  const lines = [];
+  lines.push(`📊 گزارش روز ${new Date().toLocaleDateString('fa-IR')} — تست داخلی کمپین`);
+  lines.push('');
+  lines.push(`ورودی امروز: ${today.length} گزارش | باز: ${reports.filter(r=>!['Verified','Closed'].includes(r.status)).length}`);
+  lines.push('');
+  if(p0.length){
+    lines.push(`🚨 Blocker انتشار (P0) — ${p0.length} مورد`);
+    p0.forEach(r=>lines.push(`• ${r.id} — ${r.title}`));
+    lines.push('');
+  }
+  if(p1.length){
+    lines.push(`🔴 P1 باز — ${p1.length} مورد`);
+    p1.forEach(r=>lines.push(`• ${r.id} — ${r.title}`));
+    lines.push('');
+  }
+  lines.push(`✅ فیکس و تأیید شد امروز: ${closedToday.length} مورد`);
+  if(needInfo.length){
+    lines.push(`❓ منتظر پاسخ گزارش‌دهنده: ${needInfo.length} مورد → ${needInfo.map(r=>r.name).join('، ')}`);
+  }
+  if(hottest) lines.push(`📍 داغ‌ترین بخش: «${hottest[0]}» با ${hottest[1]} گزارش`);
+  lines.push('');
+  lines.push(`وضعیت آمادگی انتشار عمومی: ${p0.length? '🔴 نه — منتظر رفع P0' : (p1.length? '🟠 مشروط' : '🟢 آماده')}`);
+
+  document.getElementById('digestText').textContent = lines.join('\n');
+  document.getElementById('digestCard').style.display = 'block';
+  document.getElementById('digestCard').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('copyDigest').addEventListener('click', ()=>{
+  navigator.clipboard.writeText(document.getElementById('digestText').textContent);
+  showToast('متن کپی شد ✅');
+});
+
+/* toast */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 3200);
+}
+
+loadAll();
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثبت و پیگیری باگ — Internal Release | تیم User</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --border:#e3e5ea; --text:#20232b; --muted:#6b7280;
+    --accent:#0f766e; --accent-dark:#0b5a54; --accent-bg:#e6f5f3;
+    --red:#dc2626; --red-bg:#fdecec; --orange:#d97706; --orange-bg:#fef3e2;
+    --yellow:#ca8a04; --yellow-bg:#fef9e7; --blue:#2563eb; --blue-bg:#eaf1fd;
+    --green:#16a34a; --green-bg:#eafaf0;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:"Vazirmatn","Tahoma","Segoe UI",Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.7;
+  }
+  header{
+    background:var(--accent-dark); color:#fff; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  header h1{font-size:17px; margin:0; font-weight:700;}
+  header .sub{font-size:12px; opacity:.85; margin-top:2px;}
+  nav{display:flex; gap:6px; background:#fff; padding:8px 24px; border-bottom:1px solid var(--border); flex-wrap:wrap; align-items:center;}
+  nav button{
+    border:none; background:transparent; padding:10px 16px; border-radius:8px; cursor:pointer;
+    font-size:13.5px; font-weight:600; color:var(--muted); font-family:inherit;
+  }
+  nav button.active{background:var(--accent-bg); color:var(--accent-dark);}
+  nav button .badge{
+    display:inline-block; margin-right:6px; background:var(--red); color:#fff; border-radius:10px;
+    font-size:10.5px; padding:1px 7px; font-weight:700;
+  }
+  main{max-width:1180px; margin:0 auto; padding:22px 18px 60px;}
+  .view{display:none;}
+  .view.active{display:block;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:16px;}
+  .card h2{font-size:15.5px; margin:0 0 4px;}
+  .card .desc{color:var(--muted); font-size:12.5px; margin-bottom:14px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr;}}
+  label{display:block; font-size:12.5px; font-weight:700; margin-bottom:5px; color:#374151;}
+  label .opt{font-weight:400; color:var(--muted);}
+  .hint{font-size:11.5px; color:var(--muted); margin-top:4px;}
+  input[type=text], input[type=datetime-local], input[type=tel], input[type=url], textarea, select{
+    width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:8px;
+    font-family:inherit; font-size:13px; background:#fff; color:var(--text);
+  }
+  /* مقادیر فنی (انگلیسی/عددی) داخل فرم راست‌چین، باید چپ‌به‌راست نمایش داده شوند */
+  input.ltr{direction:ltr; text-align:left;}
+  textarea{resize:vertical; min-height:64px;}
+  .field{margin-bottom:14px;}
+  .section-title{
+    font-size:12px; font-weight:800; color:var(--accent-dark); text-transform:uppercase;
+    letter-spacing:.03em; margin:22px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--accent-bg);
+  }
+  .section-title:first-child{margin-top:0;}
+  .impact-grid{display:grid; grid-template-columns:1fr; gap:8px;}
+  .impact-opt{
+    border:1.5px solid var(--border); border-radius:10px; padding:11px 14px; cursor:pointer;
+    display:flex; gap:10px; align-items:flex-start; transition:.15s;
+  }
+  .impact-opt:hover{border-color:var(--accent);}
+  .impact-opt.selected{border-color:var(--accent); background:var(--accent-bg);}
+  .impact-opt input{margin-top:3px;}
+  .impact-opt .t{font-size:13px; font-weight:700;}
+  .impact-opt .e{font-size:11.5px; color:var(--muted); margin-top:2px;}
+  .radio-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .radio-row label{display:flex; align-items:center; gap:6px; font-weight:500; font-size:13px; margin:0;}
+  .radio-row input{margin:0;}
+  .file-drop{
+    border:1.5px dashed var(--border); border-radius:10px; padding:16px; text-align:center; cursor:pointer;
+    color:var(--muted); font-size:12.5px; background:#fafbfc;
+  }
+  .file-drop:hover{border-color:var(--accent); color:var(--accent-dark);}
+  .thumbs{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .thumb{position:relative; width:64px; height:64px; border-radius:8px; overflow:hidden; border:1px solid var(--border);}
+  .thumb img{width:100%; height:100%; object-fit:cover;}
+  .thumb .rm{
+    position:absolute; top:2px; left:2px; background:rgba(0,0,0,.6); color:#fff; border:none;
+    border-radius:50%; width:18px; height:18px; font-size:11px; cursor:pointer; line-height:1;
+  }
+  .autofill{
+    background:var(--accent-bg); border:1px solid #cfe8e4; border-radius:10px; padding:14px; margin-bottom:14px;
+  }
+  .autofill b.lbl{display:block; margin-bottom:10px; font-size:12.5px; color:var(--accent-dark);}
+  .autofill .grid3{gap:10px;}
+  .autofill label{color:#155048; font-size:11.5px; margin-bottom:4px;}
+  .known-list{display:flex; flex-direction:column; gap:8px; margin-top:10px;}
+  .known-item{
+    border:1px solid var(--border); border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between;
+    align-items:center; gap:10px; font-size:12.5px; background:#fafbfc;
+  }
+  .known-item .kt{font-weight:700;}
+  .known-item .km{color:var(--muted); font-size:11.5px; margin-top:2px;}
+  .btn{
+    border:none; border-radius:8px; padding:9px 16px; font-weight:700; font-size:13px; cursor:pointer;
+    font-family:inherit;
+  }
+  .btn-accent{background:var(--accent); color:#fff;}
+  .btn-accent:hover{background:var(--accent-dark);}
+  .btn-ghost{background:#fff; border:1px solid var(--border); color:var(--text);}
+  .btn-ghost:hover{background:#f2f3f5;}
+  .btn-sm{padding:5px 10px; font-size:11.5px; border-radius:6px;}
+  .submit-bar{display:flex; justify-content:flex-end; gap:10px; margin-top:6px;}
+  .toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:#1f2937; color:#fff;
+    padding:12px 22px; border-radius:10px; font-size:13px; opacity:0; pointer-events:none; transition:.25s; z-index:50;
+    max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(-6px);}
+  .banner{
+    border-radius:10px; padding:11px 16px; font-size:12.5px; margin-bottom:16px; display:flex; align-items:center; gap:8px;
+  }
+  .banner.warn{background:var(--yellow-bg); border:1px solid #f0dd9c; color:#7a5b06;}
+  /* stat cards */
+  .stats{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-bottom:16px;}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(3,1fr);}}
+  .stat{background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px; text-align:center;}
+  .stat .n{font-size:20px; font-weight:800;}
+  .stat .l{font-size:11px; color:var(--muted); margin-top:2px;}
+  .stat.red{background:var(--red-bg);} .stat.red .n{color:var(--red);}
+  .stat.yellow{background:var(--yellow-bg);} .stat.yellow .n{color:var(--yellow);}
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; align-items:center;}
+  .toolbar select, .toolbar input[type=text]{width:auto; min-width:120px;}
+  table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  th, td{padding:9px 8px; text-align:right; border-bottom:1px solid var(--border); vertical-align:top;}
+  th{color:var(--muted); font-size:11.5px; font-weight:700; white-space:nowrap;}
+  tr.p0{background:var(--red-bg);}
+  tr:hover{background:#fafbfc;}
+  .pill{display:inline-block; padding:2px 9px; border-radius:12px; font-size:11px; font-weight:700; white-space:nowrap;}
+  .pill.impact-blocked{background:var(--red-bg); color:var(--red);}
+  .pill.impact-painful{background:var(--orange-bg); color:var(--orange);}
+  .pill.impact-annoying{background:var(--yellow-bg); color:#92700a;}
+  .pill.impact-suggestion{background:var(--blue-bg); color:var(--blue);}
+  select.mini{padding:4px 6px; font-size:11.5px; border-radius:6px;}
+  .empty{text-align:center; color:var(--muted); padding:40px 10px; font-size:13px;}
+  .bars{display:flex; flex-direction:column; gap:8px;}
+  .bar-row{display:grid; grid-template-columns:110px 1fr 30px; align-items:center; gap:8px; font-size:12px;}
+  .bar-track{background:#eef0f3; border-radius:6px; height:14px; overflow:hidden;}
+  .bar-fill{background:var(--accent); height:100%; border-radius:6px;}
+  .digest-box{white-space:pre-wrap; font-family:ui-monospace,Consolas,monospace; font-size:12px; background:#f8f9fb; border:1px solid var(--border); border-radius:10px; padding:14px; max-height:360px; overflow:auto; direction:ltr; text-align:right;}
+  .modal-bg{position:fixed; inset:0; background:rgba(0,0,0,.4); display:none; align-items:center; justify-content:center; z-index:60; padding:20px;}
+  .modal-bg.show{display:flex;}
+  .modal{background:#fff; border-radius:14px; padding:22px; max-width:620px; width:100%; max-height:85vh; overflow:auto;}
+  .modal h3{margin-top:0; font-size:15px;}
+  .kvtable{width:100%; font-size:12.5px; border-collapse:collapse;}
+  .kvtable td{padding:6px 4px; border-bottom:1px solid #f0f1f3; vertical-align:top;}
+  .kvtable td:first-child{color:var(--muted); width:130px; font-weight:600;}
+  .close-x{float:left; background:none; border:none; font-size:18px; cursor:pointer; color:var(--muted);}
+  .note{font-size:11.5px; color:var(--muted); background:#fafbfc; border:1px dashed var(--border); border-radius:8px; padding:10px 12px; margin-top:14px;}
+  .req{color:var(--red);}
+  /* QA passcode gate */
+  .gate-bg{position:fixed; inset:0; background:#0b1a19; display:flex; align-items:center; justify-content:center; z-index:70;}
+  .gate-card{background:#fff; border-radius:14px; padding:28px; width:100%; max-width:340px; text-align:center;}
+  .gate-card h3{margin-top:0; font-size:15px;}
+  .gate-card input{margin:12px 0; text-align:center;}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🐞 ثبت و پیگیری باگ — Internal Release</h1>
+    <div class="sub">تیم User · نوبیتکس · فقط برای کارکنان</div>
+  </div>
+  <div class="sub" id="campaignLabel">کمپین: صحنه</div>
+</header>
+
+<nav id="mainNav">
+  <button class="tab-btn active" data-view="report">ثبت گزارش جدید</button>
+  <button class="tab-btn" data-view="known">مشکلات شناخته‌شده <span class="badge" id="knownCount">0</span></button>
+  <button class="tab-btn" data-view="dashboard" id="dashNavBtn" style="display:none;">داشبورد QA</button>
+</nav>
+
+<main>
+
+  <div class="banner warn" id="apiBanner" style="display:none;">
+    ⚠️ فرم هنوز به دیتابیس واقعی وصل نیست — الان در «حالت نمایشی» است و داده فقط در همین مرورگر ذخیره می‌شود. برای اتصال واقعی، فایل Apps Script را دیپلوی کن و آدرس آن را در بالای کد (API_URL) بگذار.
+  </div>
+
+  <!-- ===================== REPORT FORM VIEW ===================== -->
+  <div class="view active" id="view-report">
+    <div class="card">
+      <h2>یک مشکل دیدی؟ کمتر از ۲ دقیقه وقت می‌برد 🙏</h2>
+      <div class="desc">لازم نیست فنی باشی. فقط بگو کجا بودی، چه کردی، و چه چیزی اذیتت کرد.</div>
+
+      <form id="bugForm">
+
+        <div class="section-title">۱. چه اتفاقی افتاد؟</div>
+
+        <div class="field">
+          <label>عنوان مشکل <span class="req">*</span> <span class="opt">(در یک جمله)</span></label>
+          <input type="text" id="f_title" maxlength="80" placeholder="مثال: بعد از زدن دکمه دریافت جایزه، صفحه سفید شد" required>
+        </div>
+
+        <div class="field" id="knownIssuesHint" style="display:none;">
+          <div class="autofill" style="background:var(--yellow-bg); border-color:#f5e3a8;">
+            <b class="lbl" style="color:#7a5b06;">👀 چند مشکل مشابه در همین بخش قبلاً ثبت شده — شاید مال تو هم همینه:</b>
+            <div class="known-list" id="knownQuickList"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>کجای کمپین این اتفاق افتاد؟ <span class="req">*</span></label>
+          <select id="f_section" required>
+            <option value="">— انتخاب کن —</option>
+            <option>صفحه لندینگ کمپین</option>
+            <option>ثبت‌نام در کمپین</option>
+            <option>فلوی وارد کردن رمز</option>
+            <option>دریافت جایزه</option>
+            <option>نوتیفیکیشن و ایمیل</option>
+            <option>سایر</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>چه کاری انجام دادی؟ <span class="req">*</span> <span class="opt">(مرحله‌به‌مرحله)</span></label>
+          <textarea id="f_steps" required placeholder="۱. وارد ... شدم&#10;۲. روی ... زدم&#10;۳. ..."></textarea>
+        </div>
+
+        <div class="field">
+          <label>چند بار تکرار شد؟ <span class="req">*</span></label>
+          <div class="radio-row">
+            <label><input type="radio" name="f_repeat" value="هر بار تکرار می‌شود" required> هر بار تکرار می‌شود</label>
+            <label><input type="radio" name="f_repeat" value="بعضی وقت‌ها"> بعضی وقت‌ها</label>
+            <label><input type="radio" name="f_repeat" value="فقط یک بار دیدم"> فقط یک بار دیدم</label>
+          </div>
+        </div>
+
+        <div class="section-title">۲. شواهد (خیلی کمک می‌کند)</div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>اسکرین‌شات <span class="opt">(تا ۵ فایل)</span></label>
+            <div class="file-drop" id="shotDrop">📷 برای انتخاب عکس کلیک کن</div>
+            <input type="file" id="f_screens" accept="image/*" multiple style="display:none;">
+            <div class="thumbs" id="shotThumbs"></div>
+          </div>
+          <div class="field">
+            <label>لینک ویدیوی ضبط صفحه <span class="opt">(اختیاری)</span></label>
+            <input type="url" id="f_videolink" class="ltr" placeholder="لینک Google Drive / مشابه — چون فایل ویدیو حجیم است، لینک اشتراک‌گذاری‌اش را اینجا بگذار">
+            <div class="hint">اگر بلد نیستی چطور ویدیو ضبط و آپلود کنی، این فیلد را خالی بگذار و فقط اسکرین‌شات کافی است.</div>
+          </div>
+        </div>
+
+        <!-- شماره موبایل و زمان وقوع دیگر از کاربر پرسیده نمی‌شوند؛ فرم کوتاه‌تر شد -->
+        <input type="hidden" id="f_account">
+        <input type="hidden" id="f_occurred">
+
+        <div class="section-title">۳. اطلاعات دستگاه <span class="opt" style="font-weight:400;">(حدس خودکار)</span></div>
+        <div class="autofill">
+          <b class="lbl">این اطلاعات به‌صورت خودکار جمع شد؛ اگر پلتفرم یا مرورگر اشتباه است اصلاحش کن:</b>
+          <div class="grid2">
+            <div class="field" style="margin-bottom:0;">
+              <label>پلتفرم</label>
+              <select id="f_platform">
+                <option>وب دسکتاپ</option>
+                <option>وب موبایل</option>
+                <option>iOS App</option>
+                <option>Android App</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>مرورگر و نسخه</label>
+              <input type="text" id="f_browser" class="ltr">
+            </div>
+          </div>
+          <!-- این‌ها دیگر به کاربر نشان داده نمی‌شوند تا فرم کوتاه‌تر بماند، ولی همچنان خودکار جمع و ثبت می‌شوند -->
+          <input type="hidden" id="f_os">
+          <input type="hidden" id="f_resolution">
+          <input type="hidden" id="f_appversion">
+          <input type="hidden" id="f_device">
+        </div>
+        <!-- اینترنت و VPN دیگر از کاربر پرسیده نمی‌شوند -->
+        <input type="hidden" id="f_network" value="نمی‌دانم">
+        <input type="hidden" id="f_vpn" value="نمی‌دانم">
+
+        <div class="section-title">۴. میزان تأثیر روی تجربه‌ی تو</div>
+        <div class="field">
+          <div class="impact-grid" id="impactGrid">
+            <label class="impact-opt" data-v="blocked">
+              <input type="radio" name="f_impact" value="blocked" required>
+              <div><div class="t">🔴 نتوانستم کارم را انجام دهم — کاملاً متوقف شدم</div><div class="e">مثال: صفحه باز نشد، نتوانستم ثبت‌نام کنم، جایزه‌ام را نگرفتم</div></div>
+            </label>
+            <label class="impact-opt" data-v="painful">
+              <input type="radio" name="f_impact" value="painful">
+              <div><div class="t">🟠 کارم را انجام دادم ولی با دردسر و راه دور</div><div class="e">مثال: چند بار تلاش کردم تا موفق شد، مجبور شدم اپ را ببندم و باز کنم</div></div>
+            </label>
+            <label class="impact-opt" data-v="annoying">
+              <input type="radio" name="f_impact" value="annoying">
+              <div><div class="t">🟡 کارم انجام شد، فقط چیزی اشتباه یا زشت بود</div><div class="e">مثال: عدد اشتباه نمایش داده شد، متن از کادر بیرون زد، غلط املایی</div></div>
+            </label>
+            <label class="impact-opt" data-v="suggestion">
+              <input type="radio" name="f_impact" value="suggestion">
+              <div><div class="t">🔵 مشکلی نداشت، فقط پیشنهاد بهتر شدن دارم</div><div class="e">مثال: بهتر است دکمه بالاتر باشد، این پیام گویا نیست</div></div>
+            </label>
+          </div>
+          <div class="hint">نگران فنی‌بودنش نباش — فقط بگو چقدر اذیتت کرد. تشخیص شدت فنی کار QA است.</div>
+        </div>
+
+        <div class="section-title">۵. مشخصات تو</div>
+        <div class="grid2">
+          <div class="field">
+            <label>تیم / دپارتمان <span class="req">*</span></label>
+            <input type="text" id="f_team" required placeholder="مثال: Marketing">
+          </div>
+          <div class="field">
+            <label>آیدی تلگرام <span class="req">*</span></label>
+            <input type="text" id="f_contact" class="ltr" required placeholder="@your_id — برای سؤال تکمیلی">
+          </div>
+        </div>
+        <div class="field">
+          <label style="display:flex; align-items:center; gap:8px; font-weight:500;">
+            <input type="checkbox" id="f_retest" style="width:auto;"> حاضرم بعد از رفع مشکل، دوباره تست کنم
+          </label>
+        </div>
+
+        <div class="submit-bar">
+          <button type="reset" class="btn btn-ghost">پاک کردن فرم</button>
+          <button type="submit" class="btn btn-accent" id="submitBtn">ثبت گزارش</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== KNOWN ISSUES VIEW ===================== -->
+  <div class="view" id="view-known">
+    <div class="card">
+      <h2>📋 مشکلات شناخته‌شده</h2>
+      <div class="desc">قبل از ثبت گزارش جدید یک نگاه بینداز — شاید مشکل تو قبلاً دیده شده. اگر همینه، دکمه «من هم همین را دیدم» را بزن، گزارش تکراری نساز.</div>
+      <div id="knownFullList"></div>
+    </div>
+  </div>
+
+  <!-- ===================== QA DASHBOARD VIEW ===================== -->
+  <div class="view" id="view-dashboard">
+
+    <div class="stats" id="statCards"></div>
+
+    <div class="card">
+      <h2>وضعیت به تفکیک بخش کمپین</h2>
+      <div class="desc">نقاط داغ محصول — بیشترین گزارش کجاست</div>
+      <div class="bars" id="sectionBars"></div>
+    </div>
+
+    <div class="card">
+      <h2>لیست گزارش‌ها</h2>
+      <div class="toolbar">
+        <input type="text" id="qSearch" placeholder="جست‌وجو در عنوان...">
+        <select id="qStatus"><option value="">همه وضعیت‌ها</option></select>
+        <select id="qSeverity"><option value="">همه Severity</option></select>
+        <select id="qImpact"><option value="">همه Impact</option></select>
+        <button class="btn btn-ghost btn-sm" id="clearFilters">پاک کردن فیلتر</button>
+        <span style="flex:1"></span>
+        <button class="btn btn-ghost btn-sm" id="refreshBtn">🔄 بارگذاری مجدد</button>
+        <button class="btn btn-accent btn-sm" id="genDigest">📊 تولید پیام روزانه</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="reportsTable">
+          <thead>
+            <tr>
+              <th>ID</th><th>عنوان</th><th>بخش</th><th>Impact</th><th>Severity</th><th>Priority</th><th>وضعیت</th><th>گزارش‌دهنده</th><th>تماس</th><th>سن</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="empty" id="emptyState" style="display:none;">هنوز گزارشی ثبت نشده.</div>
+      </div>
+    </div>
+
+    <div class="card" id="digestCard" style="display:none;">
+      <h2>پیام روزانه آماده کپی</h2>
+      <div class="desc">این متن را کپی کن و در ایمیل گروهی یا هر کانال اطلاع‌رسانی تیم بگذار.</div>
+      <div class="digest-box" id="digestText"></div>
+      <div class="submit-bar"><button class="btn btn-ghost btn-sm" id="copyDigest">کپی متن</button></div>
+    </div>
+
+    <div class="note">
+      💡 لینکی که به کارکنان می‌دهی نباید <code>?qa=1</code> داشته باشد — آن‌ها فقط تب «ثبت گزارش» و «مشکلات شناخته‌شده» را می‌بینند. لینک خودت را با <code>?qa=1</code> باز کن تا این تب هم باز شود. این فقط یک قفل ساده در مرورگر است، نه امنیت واقعی؛ اگر داده حساس دارید، دیپلوی Apps Script را روی «فقط کاربران داخل دامنه سازمانی» بگذارید.
+    </div>
+  </div>
+
+</main>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <button class="close-x" id="modalClose">✕</button>
+    <h3 id="modalTitle"></h3>
+    <table class="kvtable" id="modalBody"></table>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="gate-bg" id="gateBg" style="display:none;">
+  <div class="gate-card">
+    <h3>🔒 ورود QA</h3>
+    <div class="hint">این بخش فقط برای QA است.</div>
+    <input type="text" id="gateInput" placeholder="رمز عبور">
+    <div><button class="btn btn-accent" id="gateBtn" style="width:100%;">ورود</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ============ تنظیمات اتصال به بک‌اند (این‌ها را ویرایش کنید) ==========
+   =====================================================================
+   ۱. کد فایل google-apps-script-backend.gs را در script.google.com بچسبان.
+   ۲. تابع setup() را یک‌بار از منوی Run اجرا کن (یک Google Sheet جدید می‌سازد).
+   ۳. Deploy > New deployment > Web app
+        - Execute as: Me
+        - Who has access: Anyone (یا "Anyone within [دامنه سازمانی]" برای امنیت بیشتر)
+   ۴. آدرس Web App را همین‌جا در API_URL بگذار.
+   تا وقتی این کار را نکرده‌ای، سایت در «حالت نمایشی» با داده تستی کار می‌کند.
+*/
+const API_URL = 'https://script.google.com/macros/s/AKfycbwp84DllSrIuDI2yUzl3yvFT9RRnaMfhWjORxWOQd5Ut94fhz09x8eY8EwmP7P54CD8jA/exec';
+const QA_PASSCODE = 'Sahneh-QA-2026'; // رمز ورود به داشبورد QA — فقط یک قفل سبک است، امنیت واقعی نیست
+
+const DEMO_MODE = !API_URL;
+
+const STATUSES = ['New','Need Info','Triaged','In Progress','Ready for Verify','Verified','Closed'];
+const SEVERITIES = ['','S1','S2','S3','S4'];
+const PRIORITIES = ['','P0','P1','P2','P3'];
+const IMPACT_LABEL = {blocked:'🔴 متوقف شدم', painful:'🟠 با دردسر', annoying:'🟡 چیزی اشتباه بود', suggestion:'🔵 پیشنهاد'};
+const IMPACT_CLASS = {blocked:'impact-blocked', painful:'impact-painful', annoying:'impact-annoying', suggestion:'impact-suggestion'};
+
+let reports = [];
+
+/* ============ Demo seed (فقط وقتی به بک‌اند وصل نیستیم) ============ */
+const DEMO_SEED = [
+  {
+    id:'BUG-042', createdAt:Date.now()-3600e3*5,
+    title:'بعد از زدن «دریافت جایزه»، صفحه سفید می‌شود و جایزه واریز نمی‌شود',
+    section:'دریافت جایزه',
+    steps:'۱. با اکانت تست وارد شدم\n۲. وارد کمپین تابستانه شدم\n۳. روی دریافت جایزه زدم',
+    expected:'واریز ۵۰,۰۰۰ تومان به کیف پول', actual:'صفحه کاملا سفید شد، موجودی تغییر نکرد',
+    repeat:'هر بار تکرار می‌شود', occurred:'', account:'0912xxxxxxx',
+    device:'Galaxy S23', network:'Wi-Fi', vpn:'خیر',
+    platform:'Android App', os:'Android 14', browser:'-', appVersion:'6.4.2-internal',
+    impact:'blocked', name:'فاطمه ر.', team:'Marketing', contact:'@fateme_r', retest:true,
+    reporters:['فاطمه ر.'], screenshots:[], videoLink:'',
+    severity:'S1', priority:'P0', status:'Triaged', duplicateOf:'', qaNote:'در حال بررسی با تیم Dev'
+  },
+  {
+    id:'BUG-047', createdAt:Date.now()-3600e3*20,
+    title:'شمارنده امتیاز بدون رفرش آپدیت نمی‌شود', section:'داشبورد امتیاز',
+    steps:'۱. امتیاز گرفتم\n۲. صفحه را چک کردم', expected:'عدد بلافاصله بالا برود', actual:'فقط بعد از رفرش عوض می‌شود',
+    repeat:'بعضی وقت‌ها', account:'0912xxxxxxx', device:'iPhone 13', network:'موبایل‌دیتا', vpn:'خیر',
+    platform:'iOS App', os:'iOS 17', browser:'-', appVersion:'6.4.2-internal',
+    impact:'annoying', name:'علی م.', team:'Design', contact:'@ali_m', retest:false,
+    reporters:['علی م.','سارا ک.'], screenshots:[], videoLink:'',
+    severity:'S3', priority:'P2', status:'New', duplicateOf:'', qaNote:''
+  },
+  {
+    id:'BUG-051', createdAt:Date.now()-3600e3*2,
+    title:'کار نمیکنه', section:'سایر',
+    steps:'زدم بالا نیومد', expected:'', actual:'ارور داد', repeat:'نمی‌دانم', account:'', device:'',
+    network:'نمی‌دانم', vpn:'نمی‌دانم', platform:'وب موبایل', os:'-', browser:'-', appVersion:'-',
+    impact:'blocked', name:'رضا', team:'-', contact:'-', retest:false,
+    reporters:['رضا'], screenshots:[], videoLink:'',
+    severity:'', priority:'', status:'Need Info', duplicateOf:'', qaNote:'منتظر جزئیات بیشتر از گزارش‌دهنده'
+  }
+];
+
+/* ============ API layer ============ */
+async function apiList(){
+  if(DEMO_MODE) return JSON.parse(JSON.stringify(DEMO_SEED));
+  try{
+    const res = await fetch(API_URL + '?action=list');
+    const data = await res.json();
+    return data.ok ? data.reports : [];
+  }catch(err){
+    showToast('⚠️ اتصال به دیتابیس برقرار نشد.');
+    return [];
+  }
+}
+/*
+ * نکته مهم درباره fetch() به Apps Script:
+ * وقتی این فایل با دابل‌کلیک (آدرس file://) باز شود، بعضی مرورگرها اجازه
+ * نمی‌دهند جواب Apps Script را بخوانیم — با این‌ حال درخواست به سرور می‌رسد
+ * و در شیت ثبت می‌شود (فقط جواب موفقیت به مرورگر برنمی‌گردد). به همین دلیل
+ * همه توابع زیر خطا را می‌گیرند (catch) تا هیچ‌وقت دکمه‌ها قفل نمانند، و یک
+ * پرچم networkError برمی‌گردانند تا پیام روشنی به کاربر نشان داده شود.
+ * راه‌حل قطعی: این فایل را روی یک هاست واقعی (https) بگذار، نه file://.
+ */
+async function apiCreate(report){
+  if(DEMO_MODE){
+    report.id = 'BUG-' + String(Math.floor(Math.random()*900+100));
+    report.createdAt = Date.now();
+    report.status = 'New'; report.severity=''; report.priority=''; report.duplicateOf=''; report.qaNote='';
+    DEMO_SEED.unshift(report);
+    return {ok:true, id:report.id};
+  }
+  try{
+    const res = await fetch(API_URL, {method:'POST', body: JSON.stringify({action:'create', report})});
+    return await res.json();
+  }catch(err){
+    return {ok:false, networkError:true, error:String(err)};
+  }
+}
+async function apiUpdate(id, fields){
+  if(DEMO_MODE){
+    const r = DEMO_SEED.find(x=>x.id===id);
+    if(r) Object.assign(r, fields);
+    return {ok:true};
+  }
+  try{
+    const res = await fetch(API_URL, {method:'POST', body: JSON.stringify({action:'update', id, fields})});
+    return await res.json();
+  }catch(err){
+    return {ok:false, networkError:true, error:String(err)};
+  }
+}
+async function apiAddReporter(id, name){
+  if(DEMO_MODE){
+    const r = DEMO_SEED.find(x=>x.id===id);
+    if(r){ r.reporters = r.reporters||[]; r.reporters.push(name); }
+    return {ok:true};
+  }
+  try{
+    const res = await fetch(API_URL, {method:'POST', body: JSON.stringify({action:'addReporter', id, name})});
+    return await res.json();
+  }catch(err){
+    return {ok:false, networkError:true, error:String(err)};
+  }
+}
+
+async function loadAll(){
+  reports = await apiList();
+  renderKnownFull();
+  if(document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+}
+
+/* ============ QA access gate (?qa=1) ============ */
+const QA_MODE = new URLSearchParams(location.search).has('qa');
+if(QA_MODE){
+  document.getElementById('dashNavBtn').style.display = 'inline-block';
+  if(sessionStorage.getItem('qa_unlocked') !== '1'){
+    document.getElementById('gateBg').style.display = 'flex';
+  }
+}
+document.getElementById('gateBtn').addEventListener('click', unlockGate);
+document.getElementById('gateInput').addEventListener('keydown', e=>{ if(e.key==='Enter') unlockGate(); });
+function unlockGate(){
+  const val = document.getElementById('gateInput').value;
+  if(val === QA_PASSCODE){
+    sessionStorage.setItem('qa_unlocked','1');
+    document.getElementById('gateBg').style.display = 'none';
+  }else{
+    showToast('رمز اشتباه است');
+  }
+}
+
+if(DEMO_MODE) document.getElementById('apiBanner').style.display = 'flex';
+
+/* ============ Tabs ============ */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    if(btn.dataset.view==='dashboard') renderDashboard();
+    if(btn.dataset.view==='known') renderKnownFull();
+  });
+});
+
+/* ============ Device autofill (now editable inputs, pre-filled) ============ */
+function detectDevice(){
+  const ua = navigator.userAgent;
+  let platform = 'وب دسکتاپ';
+  if(/Android/i.test(ua)) platform = 'وب موبایل';
+  else if(/iPhone|iPad|iPod/i.test(ua)) platform = 'وب موبایل';
+  let browser = 'نامشخص';
+  if(/Chrome\/(\d+)/.test(ua) && !/Edg/.test(ua)) browser = 'Chrome ' + ua.match(/Chrome\/(\d+)/)[1];
+  else if(/Firefox\/(\d+)/.test(ua)) browser = 'Firefox ' + ua.match(/Firefox\/(\d+)/)[1];
+  else if(/Safari\//.test(ua) && /Version\/(\d+)/.test(ua)) browser = 'Safari ' + ua.match(/Version\/(\d+)/)[1];
+  else if(/Edg\/(\d+)/.test(ua)) browser = 'Edge ' + ua.match(/Edg\/(\d+)/)[1];
+  return {
+    platform, browser,
+    os: navigator.platform || 'نامشخص',
+    resolution: screen.width+'×'+screen.height,
+    appVersion: '6.5.0-internal (build 1201)' // TODO: به متغیر build واقعی نسخه داخلی وصل شود
+  };
+}
+const dev = detectDevice();
+document.getElementById('f_platform').value = dev.platform;
+document.getElementById('f_browser').value = dev.browser;
+document.getElementById('f_os').value = dev.os;
+document.getElementById('f_resolution').value = dev.resolution;
+document.getElementById('f_appversion').value = dev.appVersion;
+
+/* ============ Impact card selection ============ */
+document.querySelectorAll('.impact-opt').forEach(opt=>{
+  opt.addEventListener('click', ()=>{
+    document.querySelectorAll('.impact-opt').forEach(o=>o.classList.remove('selected'));
+    opt.classList.add('selected');
+    opt.querySelector('input').checked = true;
+  });
+});
+
+/* ============ Known issues quick-duplicate ============ */
+function openReportsForKnown(){
+  return reports.filter(r => ['Triaged','In Progress','Ready for Verify'].includes(r.status));
+}
+function renderKnownQuick(section){
+  const wrap = document.getElementById('knownIssuesHint');
+  const list = document.getElementById('knownQuickList');
+  const matches = openReportsForKnown().filter(r=>r.section===section).slice(0,5);
+  if(!section || matches.length===0){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  list.innerHTML = matches.map(r=>`
+    <div class="known-item">
+      <div>
+        <div class="kt">${r.id} — ${escapeHtml(r.title)}</div>
+        <div class="km">${(r.reporters||[]).length} نفر قبلاً دیده‌اند · وضعیت: ${r.status}</div>
+      </div>
+      <button type="button" class="btn btn-accent btn-sm" onclick="iAlsoSawThis('${r.id}')">من هم همین را دیدم</button>
+    </div>
+  `).join('');
+}
+window.iAlsoSawThis = async function(id){
+  const name = document.getElementById('f_contact').value.trim() || 'کارمند ناشناس';
+  await apiAddReporter(id, name);
+  showToast('ممنون! به گزارش موجود ('+id+') اضافه شد — گزارش جدیدی لازم نبود 🙌');
+  document.getElementById('bugForm').reset();
+  document.getElementById('knownIssuesHint').style.display='none';
+  loadAll();
+};
+document.getElementById('f_section').addEventListener('change', e=>renderKnownQuick(e.target.value));
+
+/* ============ Screenshots (resized + base64, uploaded to Drive by the backend) ============ */
+let currentShots = [];
+document.getElementById('shotDrop').addEventListener('click', ()=>document.getElementById('f_screens').click());
+document.getElementById('f_screens').addEventListener('change', async (e)=>{
+  const files = Array.from(e.target.files).slice(0, 5 - currentShots.length);
+  for(const f of files){
+    const dataUrl = await resizeImage(f, 480);
+    currentShots.push({name:f.name, dataUrl});
+  }
+  renderThumbs();
+});
+function renderThumbs(){
+  document.getElementById('shotThumbs').innerHTML = currentShots.map((s,i)=>`
+    <div class="thumb"><img src="${s.dataUrl}"><button type="button" class="rm" onclick="removeShot(${i})">✕</button></div>
+  `).join('');
+}
+window.removeShot = function(i){ currentShots.splice(i,1); renderThumbs(); };
+function resizeImage(file, maxW){
+  return new Promise(resolve=>{
+    const reader = new FileReader();
+    reader.onload = e=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const scale = Math.min(1, maxW/img.width);
+        const c = document.createElement('canvas');
+        c.width = img.width*scale; c.height = img.height*scale;
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        resolve(c.toDataURL('image/jpeg', 0.75));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============ Submit ============ */
+document.getElementById('bugForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const impactEl = document.querySelector('input[name=f_impact]:checked');
+  const repeatEl = document.querySelector('input[name=f_repeat]:checked');
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'در حال ارسال...';
+
+  const report = {
+    title: document.getElementById('f_title').value.trim(),
+    section: document.getElementById('f_section').value,
+    steps: document.getElementById('f_steps').value.trim(),
+    repeat: repeatEl ? repeatEl.value : '',
+    occurred: (function(){ const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,16); })(),
+    account: document.getElementById('f_account').value.trim(),
+    device: document.getElementById('f_device').value.trim() || '(نامشخص)',
+    network: document.getElementById('f_network').value,
+    vpn: document.getElementById('f_vpn').value,
+    platform: document.getElementById('f_platform').value,
+    os: document.getElementById('f_os').value,
+    browser: document.getElementById('f_browser').value,
+    appVersion: document.getElementById('f_appversion').value,
+    impact: impactEl ? impactEl.value : '',
+    name: document.getElementById('f_contact').value.trim(), // فیلد نام جدا حذف شد؛ آیدی تلگرام به‌عنوان شناسه گزارش‌دهنده استفاده می‌شود
+    team: document.getElementById('f_team').value.trim(),
+    contact: document.getElementById('f_contact').value.trim(),
+    retest: document.getElementById('f_retest').checked,
+    screenshots: currentShots.slice(),
+    videoLink: document.getElementById('f_videolink').value.trim()
+  };
+
+  const result = await apiCreate(report);
+  btn.disabled = false; btn.textContent = 'ثبت گزارش';
+
+  if(!result || !result.ok){
+    if(result && result.networkError){
+      showToast('⚠️ گزارش شاید به سرور رسیده باشد ولی مرورگر نتوانست تأیید را بخواند (معمولاً چون فایل مستقیم از روی دیسک باز شده). شیت را چک کن، یا فایل را روی یک هاست واقعی (https) بگذار.');
+    }else{
+      showToast('❌ ثبت گزارش با خطا مواجه شد. دوباره تلاش کن یا مستقیم به QA اطلاع بده.');
+    }
+    return;
+  }
+
+  currentShots = [];
+  renderThumbs();
+  this.reset();
+  document.querySelectorAll('.impact-opt').forEach(o=>o.classList.remove('selected'));
+  document.getElementById('knownIssuesHint').style.display='none';
+  // re-fill auto device fields after reset
+  document.getElementById('f_platform').value = dev.platform;
+  document.getElementById('f_browser').value = dev.browser;
+  document.getElementById('f_os').value = dev.os;
+  document.getElementById('f_resolution').value = dev.resolution;
+  document.getElementById('f_appversion').value = dev.appVersion;
+  showToast('✅ گزارش '+result.id+' ثبت شد. ممنون بابت وقتی که گذاشتی!');
+  loadAll();
+});
+
+/* ============ Known issues full list (read-only) ============ */
+function renderKnownFull(){
+  const wrap = document.getElementById('knownFullList');
+  const list = openReportsForKnown();
+  document.getElementById('knownCount').textContent = list.length;
+  if(list.length===0){ wrap.innerHTML = '<div class="empty">فعلاً مشکل شناخته‌شده‌ای ثبت نشده.</div>'; return; }
+  wrap.innerHTML = list.map(r=>`
+    <div class="known-item" style="align-items:flex-start;">
+      <div>
+        <div class="kt">${r.id} — ${escapeHtml(r.title)}</div>
+        <div class="km">بخش: ${r.section} · وضعیت: ${r.status} · ${(r.reporters||[]).length} گزارش‌دهنده</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============ Dashboard ============ */
+function ageDays(ts){ return Math.floor((Date.now()-ts)/86400000); }
+function escapeHtml(s){ return (s||'').toString().replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+let filters = {search:'', status:'', severity:'', impact:''};
+
+function renderDashboard(){
+  const byStatus = s => reports.filter(r=>r.status===s).length;
+  const p0p1 = reports.filter(r=>['P0','P1'].includes(r.priority) && r.status!=='Closed' && r.status!=='Verified').length;
+  const slaBreach = reports.filter(r=>{
+    if(r.status!=='New') return false;
+    const hrs = (Date.now()-r.createdAt)/3600000;
+    const limit = r.impact==='blocked' ? 4 : r.impact==='painful' ? 24 : 48;
+    return hrs > limit;
+  }).length;
+  const cards = [
+    {l:'New — منتظر Triage', n: byStatus('New')},
+    {l:'Need Info', n: byStatus('Need Info')},
+    {l:'Triaged', n: byStatus('Triaged')},
+    {l:'In Progress', n: byStatus('In Progress')},
+    {l:'P0/P1 باز', n: p0p1, cls:'red'},
+    {l:'نقض SLA پاسخ اولیه', n: slaBreach, cls:'yellow'},
+  ];
+  document.getElementById('statCards').innerHTML = cards.map(c=>`
+    <div class="stat ${c.cls||''}"><div class="n">${c.n}</div><div class="l">${c.l}</div></div>
+  `).join('');
+
+  const bySection = {};
+  reports.forEach(r=>{ bySection[r.section] = (bySection[r.section]||0)+1; });
+  const maxCount = Math.max(1, ...Object.values(bySection));
+  document.getElementById('sectionBars').innerHTML = Object.entries(bySection)
+    .sort((a,b)=>b[1]-a[1])
+    .map(([sec,n])=>`
+      <div class="bar-row">
+        <div>${sec||'—'}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(n/maxCount*100).toFixed(0)}%"></div></div>
+        <div>${n}</div>
+      </div>
+    `).join('') || '<div class="empty">داده‌ای نیست</div>';
+
+  const qStatus = document.getElementById('qStatus');
+  if(qStatus.options.length<=1){
+    STATUSES.forEach(s=>qStatus.insertAdjacentHTML('beforeend', `<option value="${s}">${s}</option>`));
+    const qSev = document.getElementById('qSeverity');
+    SEVERITIES.filter(Boolean).forEach(s=>qSev.insertAdjacentHTML('beforeend', `<option value="${s}">${s}</option>`));
+    const qImp = document.getElementById('qImpact');
+    Object.entries(IMPACT_LABEL).forEach(([k,v])=>qImp.insertAdjacentHTML('beforeend', `<option value="${k}">${v}</option>`));
+  }
+
+  renderTable();
+}
+
+function renderTable(){
+  let list = reports.filter(r=>{
+    if(filters.search && !r.title.toLowerCase().includes(filters.search.toLowerCase())) return false;
+    if(filters.status && r.status!==filters.status) return false;
+    if(filters.severity && r.severity!==filters.severity) return false;
+    if(filters.impact && r.impact!==filters.impact) return false;
+    return true;
+  });
+  const tbody = document.querySelector('#reportsTable tbody');
+  document.getElementById('emptyState').style.display = list.length? 'none':'block';
+  tbody.innerHTML = list.map(r=>`
+    <tr class="${r.priority==='P0'?'p0':''}">
+      <td><a href="#" onclick="openModal('${r.id}');return false;">${r.id}</a></td>
+      <td style="max-width:220px;">${escapeHtml(r.title)}${(r.reporters||[]).length>1?` <span class="hint">(+${r.reporters.length-1})</span>`:''}</td>
+      <td>${r.section||'—'}</td>
+      <td><span class="pill ${IMPACT_CLASS[r.impact]||''}">${IMPACT_LABEL[r.impact]||'—'}</span></td>
+      <td>${selectHtml('severity', r.id, SEVERITIES, r.severity)}</td>
+      <td>${selectHtml('priority', r.id, PRIORITIES, r.priority)}</td>
+      <td>${selectHtml('status', r.id, STATUSES, r.status)}</td>
+      <td>${escapeHtml(r.name)||'—'}</td>
+      <td class="ltr" style="direction:ltr; text-align:left;">${escapeHtml(r.contact)||'—'}</td>
+      <td>${ageDays(r.createdAt)}د</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="openModal('${r.id}')">جزئیات</button></td>
+    </tr>
+  `).join('');
+}
+function selectHtml(field, id, options, current){
+  return `<select class="mini" onchange="updateField('${id}','${field}',this.value)">
+    ${options.map(o=>`<option value="${o}" ${o===current?'selected':''}>${o||'—'}</option>`).join('')}
+  </select>`;
+}
+window.updateField = async function(id, field, value){
+  const r = reports.find(x=>x.id===id);
+  r[field] = value;
+  renderDashboard();
+  await apiUpdate(id, {[field]: value});
+};
+
+/* filters events */
+document.getElementById('qSearch').addEventListener('input', e=>{filters.search=e.target.value; renderTable();});
+document.getElementById('qStatus').addEventListener('change', e=>{filters.status=e.target.value; renderTable();});
+document.getElementById('qSeverity').addEventListener('change', e=>{filters.severity=e.target.value; renderTable();});
+document.getElementById('qImpact').addEventListener('change', e=>{filters.impact=e.target.value; renderTable();});
+document.getElementById('clearFilters').addEventListener('click', ()=>{
+  filters = {search:'', status:'', severity:'', impact:''};
+  document.getElementById('qSearch').value='';
+  document.getElementById('qStatus').value='';
+  document.getElementById('qSeverity').value='';
+  document.getElementById('qImpact').value='';
+  renderTable();
+});
+document.getElementById('refreshBtn').addEventListener('click', loadAll);
+
+/* modal */
+function openModal(id){
+  const r = reports.find(x=>x.id===id);
+  document.getElementById('modalTitle').textContent = r.id + ' — ' + r.title;
+  const rows = [
+    ['بخش', r.section],['مراحل', r.steps],
+    ['تکرار', r.repeat],['زمان وقوع', r.occurred],
+    ['پلتفرم', r.platform],['دستگاه/OS', r.device+' / '+r.os],['مرورگر', r.browser],
+    ['نسخه اپ', r.appVersion],
     ['Impact', IMPACT_LABEL[r.impact]||'—'],['گزارش‌دهنده', r.name+' — '+r.team],['آیدی تلگرام', r.contact],
     ['تعداد گزارش‌دهنده', (r.reporters||[]).length],
     ['ویدیو', r.videoLink ? ('<a href="'+r.videoLink+'" target="_blank">مشاهده لینک</a>') : '—'],
